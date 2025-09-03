@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Price Prediction</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            text-align: left;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .checkbox-group {
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .checkbox-group label {
+            display: block;
+            font-weight: normal;
+            color: #333;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        h3 {
+            text-align: center;
+            margin-top: 20px;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>House Price Prediction</h2>
+        <form method="POST">
+            <label>Lot Size:</label>
+            <input type="number" name="lotsize" min="0.1" max="100000" step="0.01">
+
+            <label>Bedrooms:</label>
+            <input type="number" name="bedrooms" min="0.1" max="10" step="0.01">
+
+            <label>Bathrooms:</label>
+            <input type="number" name="bathrms" min="0.1" max="10" step="0.01">
+
+            <label>Stories:</label>
+            <input type="number" name="stories" min="0.1" max="10" step="0.01">
+
+            <label>Garage Places:</label>
+            <input type="number" name="garagepl" min="0.1" max="10" step="0.01">
+
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="driveway_yes"> Driveway</label>
+                <label><input type="checkbox" name="recroom_yes"> Recreation Room</label>
+                <label><input type="checkbox" name="fullbase_yes"> Full Basement</label>
+                <label><input type="checkbox" name="gashw_yes"> Gas Hot Water</label>
+                <label><input type="checkbox" name="airco_yes"> Air Conditioning</label>
+                <label><input type="checkbox" name="prefarea_yes"> Preferred Area</label>
+            </div>
+
+            <button type="submit">Predict</button>
+        </form>
+        <h3>{{ prediction }}</h3>
+    </div>
+</body>
+</html>
